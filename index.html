@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Begüm İştar | Contemporary Fashion</title>
+    <!-- Modern fontlarımızı Google üzerinden çekiyoruz -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Genel sayfa ayarları (Karanlık ve akışkan zemin) */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d; /* Derin antrasit siyah */
+            color: #f4f4f5; /* Göz yormayan kırık beyaz */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero (Giriş) Bölümü */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Dev İsim Başlığı */
+        h1.designer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 8vw; /* Ekrana göre otomatik büyür/küçülür */
+            font-weight: 400;
+            letter-spacing: -2px;
+            margin: 0;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* Başlıktaki zarif renk dokunuşu (Placid Blue tonlarında) */
+        .accent-color {
+            color: #92a8d1; 
+            font-style: italic;
+        }
+
+        /* Alt açıklama metni */
+        p.design-philosophy {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-top: 30px;
+            line-height: 1.6;
+            color: #a1a1aa; /* Daha silik, estetik bir gri */
+        }
+
+        /* Aşağı kaydır animasyonu için ufak bir çizgi */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, #f4f4f5, transparent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+            100% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <h1 class="designer-name">Begüm <span class="accent-color">İştar</span></h1>
+        <p class="design-philosophy">
+            A contemporary exploration of fluid silhouettes, transparent layers, and uncompromising technical precision.
+        </p>
+        <div class="scroll-indicator"></div>
+    </section>
+
+</body>
+</html>
