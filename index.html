@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Begüm İştar | Digital Portfolio</title>
-    <!-- Yeni enerjik font eklendi -->
     <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     
     <style>
@@ -20,11 +19,37 @@
             margin: 0;
             padding: 0;
             background-color: var(--icy-white);
-            background-image: radial-gradient(var(--light-blue) 1px, transparent 1px);
-            background-size: 20px 20px;
+            /* Dijital kılavuz çizgileriyle zenginleştirilmiş arka plan */
+            background-image: 
+                linear-gradient(var(--light-blue) 1px, transparent 1px),
+                linear-gradient(90deg, var(--light-blue) 1px, transparent 1px);
+            background-size: 40px 40px;
             color: var(--neon-blue);
             font-family: 'Space Grotesk', sans-serif;
-            overflow-x: hidden;
+        }
+
+        /* Sayfanın boş kalmaması için Dekoratif Yan Arayüz Detayları */
+        .cyber-sidebar {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            z-index: 10;
+        }
+
+        .cyber-rect {
+            position: fixed;
+            top: 40%;
+            right: 20px;
+            width: 6px;
+            height: 100px;
+            background: var(--cherry-red);
+            z-index: 10;
         }
 
         /* Hover ile Açılan Sims Menüsü */
@@ -57,10 +82,9 @@
             visibility: hidden;
             transform: translateY(-20px) scale(0.95);
             transform-origin: top right;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* Eğlenceli yaylanma efekti */
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* Üzerine gelince menünün açılması */
         .hover-menu-container:hover .menu-trigger {
             background: var(--solar-lime);
             color: var(--neon-blue);
@@ -84,7 +108,7 @@
             font-weight: 600;
             font-size: 0.9rem;
             cursor: pointer;
-            box-shadow: 2px 4px 10px rgba(171, 196, 255, 0.4), inset 0px -2px 5px rgba(0,0,0,0.05);
+            box-shadow: 2px 4px 10px rgba(171, 196, 255, 0.4);
             transition: all 0.2s ease;
             display: flex;
             align-items: center;
@@ -109,7 +133,7 @@
             border: 1px solid var(--neon-blue);
         }
 
-        /* Hero Bölümü ve Hareketli İsim */
+        /* Hero Bölümü (Aşağı kaydırınca doğal olarak yukarı gidip yok olacak) */
         .hero {
             height: 100vh;
             display: flex;
@@ -117,6 +141,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            position: relative;
         }
 
         .digital-box {
@@ -147,7 +172,6 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             line-height: 1.1;
-            /* Sonsuz süzülme animasyonu */
             animation: float 4s ease-in-out infinite;
             display: inline-block;
         }
@@ -172,32 +196,46 @@
             padding: 15px;
         }
 
-        /* Akışkan 3D Plak Bölümü */
+        /* --- STICKY SCROLL 3D CAROUSEL SİSTEMİ --- */
+        /* Kaydırma alanını genişleterek animasyon için pist oluşturuyoruz */
+        .portfolio-track {
+            height: 350vh; 
+            position: relative;
+        }
+
+        /* Ekranın ortasında kilitlenen sabit alan */
         .portfolio-section {
+            position: sticky;
+            top: 0;
             height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            perspective: 1200px;
+            perspective: 1500px;
             overflow: hidden;
         }
 
+        /* Folderların önünde durması için z-index ve 3D derinlik düzeltildi */
         .section-title {
-            font-size: 2rem;
+            font-size: 2.2rem;
             background: var(--solar-lime);
-            padding: 5px 15px;
+            padding: 6px 20px;
             border: 2px dashed var(--neon-blue);
             margin-bottom: 60px;
+            position: relative;
+            z-index: 999; 
+            transform: translateZ(500px); /* 3D düzlemde en öne çekildi */
+            box-shadow: 4px 4px 0px var(--cherry-red);
         }
 
         .carousel {
             position: relative;
-            width: 300px;
-            height: 400px;
+            width: 320px;
+            height: 420px;
             transform-style: preserve-3d;
-            /* Animasyon çok daha akışkan (fluid) hale getirildi */
-            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            /* Scroll takibinin anlık ve pürüzsüz olması için geçiş yumuşatıldı */
+            transition: transform 0.1s linear; 
         }
 
         .folder-card {
@@ -206,19 +244,19 @@
             height: 100%;
             background: var(--icy-white);
             border: 3px solid var(--neon-blue);
-            box-shadow: inset 0 0 20px rgba(171, 196, 255, 0.5), 10px 10px 0px rgba(72, 73, 248, 0.2);
-            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 0 25px rgba(171, 196, 255, 0.6), 12px 12px 0px rgba(72, 73, 248, 0.15);
+            border-radius: 12px 12px 0 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
+            padding: 25px;
             box-sizing: border-box;
         }
 
         .folder-card::before {
-            content: 'C:\\ARCHIVE';
+            content: 'C:\\ARCHIVE_FILE';
             position: absolute;
             top: -30px;
             left: -3px;
@@ -232,58 +270,29 @@
         }
 
         .folder-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
             color: var(--cherry-red);
         }
 
         .folder-card p {
             font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--neon-blue);
-        }
-
-        /* Hover Özellikli Retro Oklar */
-        .controls {
-            margin-top: 60px;
-            display: flex;
-            gap: 40px;
-            z-index: 10;
-        }
-
-        .arrow-btn {
-            background: var(--icy-white);
-            color: var(--neon-blue);
-            border: 3px solid var(--neon-blue);
-            border-radius: 50%;
-            width: 70px;
-            height: 70px;
-            font-size: 2rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 6px 6px 0px var(--cherry-red);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        
-        .arrow-btn:hover {
-            transform: scale(1.15) rotate(-10deg);
-            background: var(--solar-lime);
-            box-shadow: 8px 8px 0px var(--cherry-red);
-        }
-
-        .arrow-btn:active {
-            transform: scale(0.95);
-            box-shadow: 2px 2px 0px var(--cherry-red);
+            line-height: 1.4;
         }
 
     </style>
 </head>
 <body>
 
-    <!-- Hover ile açılan akıllı menü (Sağ üstte serbest) -->
+    <div class="cyber-sidebar">
+        [SYS_STATUS: ACTIVE]<br>
+        [UI_RENDER: 3D_MATRIX]<br>
+        [COLOR_LOG: ICY_WHITE // SOLAR_LIME]
+    </div>
+    <div class="cyber-rect"></div>
+
     <div class="hover-menu-container">
         <div class="menu-trigger">✦ INTERACT ✦</div>
         <div class="sims-menu">
@@ -293,7 +302,6 @@
         </div>
     </div>
 
-    <!-- Hero Bölümü -->
     <section class="hero">
         <div class="digital-box">
             <h1>Begüm <br><span class="accent-red">İştar</span></h1>
@@ -304,42 +312,50 @@
         </div>
     </section>
 
-    <!-- 3D Akışkan Klasörler -->
-    <section class="portfolio-section">
-        <div class="section-title">SELECT_DATABASE</div>
-        
-        <div class="carousel" id="carousel">
-            <div class="folder-card" style="transform: rotateY(0deg) translateZ(350px);">
-                <h3>Modern Bohemian</h3>
-                <p>Fluid forms, transparent layers, and muslin fabrics in Pale Dogwood tones.</p>
+    <div class="portfolio-track" id="portfolio-track">
+        <section class="portfolio-section">
+            <div class="section-title">SELECT_DATABASE</div>
+            
+            <div class="carousel" id="carousel">
+                <div class="folder-card" style="transform: rotateY(0deg) translateZ(380px);">
+                    <h3>Modern Bohemian</h3>
+                    <p>Fluid forms, transparent layers, and muslin fabrics in Pale Dogwood tones.</p>
+                </div>
+                <div class="folder-card" style="transform: rotateY(90deg) translateZ(380px);">
+                    <h3>Ready-to-Wear</h3>
+                    <p>Innovative, urban-inspired daily wear and denim concepts for corporate identities.</p>
+                </div>
+                <div class="folder-card" style="transform: rotateY(180deg) translateZ(380px);">
+                    <h3>Technical Design</h3>
+                    <p>Comprehensive, production-ready tech packs detailing patterns and stitching.</p>
+                </div>
+                <div class="folder-card" style="transform: rotateY(270deg) translateZ(380px);">
+                    <h3>Capsule Archives</h3>
+                    <p>Complete garment collections encompassing material selection to final illustration.</p>
+                </div>
             </div>
-            <div class="folder-card" style="transform: rotateY(90deg) translateZ(350px);">
-                <h3>Ready-to-Wear</h3>
-                <p>Innovative, urban-inspired daily wear and denim concepts for corporate identities.</p>
-            </div>
-            <div class="folder-card" style="transform: rotateY(180deg) translateZ(350px);">
-                <h3>Technical Design</h3>
-                <p>Comprehensive, production-ready tech packs detailing patterns and stitching.</p>
-            </div>
-            <div class="folder-card" style="transform: rotateY(270deg) translateZ(350px);">
-                <h3>Capsule Archives</h3>
-                <p>Complete garment collections encompassing material selection to final illustration.</p>
-            </div>
-        </div>
-
-        <!-- Metin yerine retro oklar -->
-        <div class="controls">
-            <button class="arrow-btn" onclick="rotateCarousel(-1)">&#8592;</button>
-            <button class="arrow-btn" onclick="rotateCarousel(1)">&#8594;</button>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <script>
-        let currentAngle = 0;
-        function rotateCarousel(direction) {
-            currentAngle += direction * -90; 
-            document.getElementById('carousel').style.transform = `rotateY(${currentAngle}deg)`;
-        }
+        window.addEventListener('scroll', () => {
+            const track = document.getElementById('portfolio-track');
+            const carousel = document.getElementById('carousel');
+            
+            if (!track || !carousel) return;
+            
+            const trackTop = track.offsetTop;
+            const trackHeight = track.offsetHeight - window.innerHeight;
+            const scrolled = window.scrollY - trackTop;
+            
+            // Eğer kullanıcı 3D bölümün içindeyse döndür
+            if (scrolled >= 0 && scrolled <= trackHeight) {
+                const percentage = scrolled / trackHeight;
+                // 0 ile -270 derece arasında pürüzsüz dönmesini sağlıyoruz (sağa doğru sıra takibi için)
+                const angle = percentage * -270; 
+                carousel.style.transform = `rotateY(${angle}deg)`;
+            }
+        });
     </script>
 
 </body>
