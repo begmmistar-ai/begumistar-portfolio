@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Begüm İştar | Digital Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Yeni enerjik font eklendi -->
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     
     <style>
-        /* Renk Paleti ve Genel Ayarlar */
         :root {
             --icy-white: #FDFEFF;
             --light-blue: #ABC4FF;
@@ -27,15 +27,51 @@
             overflow-x: hidden;
         }
 
-        /* Sims Tarzı Aksiyon Menüsü (Sabit) */
-        .sims-menu {
+        /* Hover ile Açılan Sims Menüsü */
+        .hover-menu-container {
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 30px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        .menu-trigger {
+            background: var(--neon-blue);
+            color: var(--solar-lime);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 4px 4px 0px var(--cherry-red);
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+
+        .sims-menu {
             display: flex;
             flex-direction: column;
             gap: 12px;
-            z-index: 100;
+            margin-top: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transform-origin: top right;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* Eğlenceli yaylanma efekti */
+        }
+
+        /* Üzerine gelince menünün açılması */
+        .hover-menu-container:hover .menu-trigger {
+            background: var(--solar-lime);
+            color: var(--neon-blue);
+            box-shadow: 6px 6px 0px var(--cherry-red);
+            transform: translateY(-2px);
+        }
+
+        .hover-menu-container:hover .sims-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
         }
 
         .sims-btn {
@@ -50,14 +86,15 @@
             cursor: pointer;
             box-shadow: 2px 4px 10px rgba(171, 196, 255, 0.4), inset 0px -2px 5px rgba(0,0,0,0.05);
             transition: all 0.2s ease;
-            width: fit-content;
             display: flex;
             align-items: center;
             gap: 8px;
+            width: fit-content;
+            align-self: flex-end;
         }
 
         .sims-btn:hover {
-            transform: scale(1.05) translateY(-2px);
+            transform: scale(1.05) translateX(-5px);
             border-color: var(--neon-blue);
             background: linear-gradient(180deg, #FFFFFF 0%, var(--light-blue) 100%);
         }
@@ -72,7 +109,7 @@
             border: 1px solid var(--neon-blue);
         }
 
-        /* Hero (Giriş) Bölümü */
+        /* Hero Bölümü ve Hareketli İsim */
         .hero {
             height: 100vh;
             display: flex;
@@ -80,61 +117,69 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            position: relative;
         }
 
         .digital-box {
             border: 2px solid var(--neon-blue);
             background: var(--icy-white);
-            padding: 40px;
-            box-shadow: 8px 8px 0px var(--neon-blue);
+            padding: 50px;
+            box-shadow: 12px 12px 0px var(--neon-blue);
             position: relative;
         }
 
         .digital-box::before {
-            content: 'user_interface.exe';
+            content: 'begum_istar.exe';
             position: absolute;
-            top: -12px;
-            left: 10px;
+            top: -14px;
+            left: 15px;
             background: var(--solar-lime);
             color: var(--neon-blue);
-            padding: 2px 10px;
-            font-size: 0.8rem;
+            padding: 4px 12px;
+            font-size: 0.9rem;
             font-weight: bold;
             border: 2px solid var(--neon-blue);
         }
 
         h1 {
-            font-size: 5rem;
+            font-family: 'Righteous', cursive;
+            font-size: 5.5rem;
             margin: 0;
             text-transform: uppercase;
-            letter-spacing: -2px;
-            line-height: 1;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            /* Sonsuz süzülme animasyonu */
+            animation: float 4s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-1deg); }
+            75% { transform: translateY(8px) rotate(1deg); }
         }
 
         .accent-red {
             color: var(--cherry-red);
-            font-style: italic;
         }
 
         .tech-text {
             font-family: 'Inter', sans-serif;
             font-size: 1.1rem;
             max-width: 500px;
-            margin-top: 20px;
+            margin-top: 30px;
             background: var(--neon-blue);
             color: var(--icy-white);
-            padding: 10px;
+            padding: 15px;
         }
 
-        /* 3D Plak / Klasör Carousel Bölümü */
+        /* Akışkan 3D Plak Bölümü */
         .portfolio-section {
             height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            perspective: 1200px; /* 3D derinlik algısı */
+            perspective: 1200px;
             overflow: hidden;
         }
 
@@ -143,7 +188,7 @@
             background: var(--solar-lime);
             padding: 5px 15px;
             border: 2px dashed var(--neon-blue);
-            margin-bottom: 50px;
+            margin-bottom: 60px;
         }
 
         .carousel {
@@ -151,7 +196,8 @@
             width: 300px;
             height: 400px;
             transform-style: preserve-3d;
-            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            /* Animasyon çok daha akışkan (fluid) hale getirildi */
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .folder-card {
@@ -169,7 +215,6 @@
             text-align: center;
             padding: 20px;
             box-sizing: border-box;
-            /* Plak/Klasör kulakçığı görünümü */
         }
 
         .folder-card::before {
@@ -198,28 +243,39 @@
             color: var(--neon-blue);
         }
 
-        /* 3D Etkileşim Kontrolleri */
+        /* Hover Özellikli Retro Oklar */
         .controls {
-            margin-top: 50px;
+            margin-top: 60px;
             display: flex;
-            gap: 20px;
+            gap: 40px;
             z-index: 10;
         }
 
-        .control-btn {
-            background: var(--neon-blue);
-            color: var(--solar-lime);
-            border: none;
-            padding: 10px 30px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.2rem;
+        .arrow-btn {
+            background: var(--icy-white);
+            color: var(--neon-blue);
+            border: 3px solid var(--neon-blue);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 2rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 4px 4px 0px var(--cherry-red);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 6px 6px 0px var(--cherry-red);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         
-        .control-btn:active {
-            transform: translate(2px, 2px);
+        .arrow-btn:hover {
+            transform: scale(1.15) rotate(-10deg);
+            background: var(--solar-lime);
+            box-shadow: 8px 8px 0px var(--cherry-red);
+        }
+
+        .arrow-btn:active {
+            transform: scale(0.95);
             box-shadow: 2px 2px 0px var(--cherry-red);
         }
 
@@ -227,14 +283,17 @@
 </head>
 <body>
 
-    <!-- Sims 2 Tarzı Aksiyon Balonları -->
-    <div class="sims-menu">
-        <button class="sims-btn">View Sketches...</button>
-        <button class="sims-btn">Talk about Fashion Trends</button>
-        <button class="sims-btn" style="--solar-lime: var(--cherry-red);">Examine Silhouettes</button>
+    <!-- Hover ile açılan akıllı menü (Sağ üstte serbest) -->
+    <div class="hover-menu-container">
+        <div class="menu-trigger">✦ INTERACT ✦</div>
+        <div class="sims-menu">
+            <button class="sims-btn">View Sketches...</button>
+            <button class="sims-btn">Talk about Fashion Trends</button>
+            <button class="sims-btn" style="--solar-lime: var(--cherry-red);">Examine Silhouettes</button>
+        </div>
     </div>
 
-    <!-- Yapay/Retro Giriş Ekranı -->
+    <!-- Hero Bölümü -->
     <section class="hero">
         <div class="digital-box">
             <h1>Begüm <br><span class="accent-red">İştar</span></h1>
@@ -245,44 +304,39 @@
         </div>
     </section>
 
-    <!-- 3D Döndürülebilir Klasörler -->
+    <!-- 3D Akışkan Klasörler -->
     <section class="portfolio-section">
         <div class="section-title">SELECT_DATABASE</div>
         
         <div class="carousel" id="carousel">
-            <!-- Kart 1 -->
             <div class="folder-card" style="transform: rotateY(0deg) translateZ(350px);">
                 <h3>Modern Bohemian</h3>
                 <p>Fluid forms, transparent layers, and muslin fabrics in Pale Dogwood tones.</p>
             </div>
-            <!-- Kart 2 -->
             <div class="folder-card" style="transform: rotateY(90deg) translateZ(350px);">
                 <h3>Ready-to-Wear</h3>
                 <p>Innovative, urban-inspired daily wear and denim concepts for corporate identities.</p>
             </div>
-            <!-- Kart 3 -->
             <div class="folder-card" style="transform: rotateY(180deg) translateZ(350px);">
                 <h3>Technical Design</h3>
                 <p>Comprehensive, production-ready tech packs detailing patterns and stitching.</p>
             </div>
-            <!-- Kart 4 -->
             <div class="folder-card" style="transform: rotateY(270deg) translateZ(350px);">
                 <h3>Capsule Archives</h3>
                 <p>Complete garment collections encompassing material selection to final illustration.</p>
             </div>
         </div>
 
+        <!-- Metin yerine retro oklar -->
         <div class="controls">
-            <button class="control-btn" onclick="rotateCarousel(-1)"><< PREV</button>
-            <button class="control-btn" onclick="rotateCarousel(1)">NEXT >></button>
+            <button class="arrow-btn" onclick="rotateCarousel(-1)">&#8592;</button>
+            <button class="arrow-btn" onclick="rotateCarousel(1)">&#8594;</button>
         </div>
     </section>
 
-    <!-- 3D Döndürme İşlevi İçin Kısa JavaScript -->
     <script>
         let currentAngle = 0;
         function rotateCarousel(direction) {
-            // Her tıklamada 90 derece döndür
             currentAngle += direction * -90; 
             document.getElementById('carousel').style.transform = `rotateY(${currentAngle}deg)`;
         }
